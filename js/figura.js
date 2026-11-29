@@ -1,7 +1,7 @@
 // Muñeco 3D de Christian para cada ejercicio. Un solo motor WebGL compartido que pinta en el
 // lienzo de cada ficha visible. Los movimientos viven en movimientos.js.
 import * as THREE from 'three';
-import { MOVES, BASES } from './movimientos.js?v=21';
+import { MOVES, BASES } from './movimientos.js?v=26';
 import { loadBody, makeBody, poseBody, setBodyGlow, setBodyZones } from './cuerpo.js?v=22';
 
 const D = Math.PI / 180;
@@ -33,6 +33,7 @@ function joint(parent, x, y, z, ...kids) {
   return j;
 }
 
+const SH_Y = 0.16;
 function buildArm(J, side) {
   const s = side === 'L' ? 1 : -1;
   J['sh' + side] = joint(J.chest, 0.19 * s, 0.16, 0);
@@ -120,6 +121,7 @@ function applyLimbs(J, p, S) {
   EU.set(-num(p['e' + S], 0) * D, num(p['e' + S], 1) * D, 0);
   J['el' + S].quaternion.setFromAxisAngle(UPV, -sg * num(sh, 3) * D).multiply(QE.setFromEuler(EU));
   J['wr' + S].rotation.set(num(p['w' + S]) * D, 0, 0);
+  J['sh' + S].position.y = SH_Y + num(p['u' + S]); // subir el hombro (encogerlos)
   J['fi' + S].rotation.set(num(p['f' + S]) * D, 0, 0);
   J['to' + S].rotation.set(num(p['t' + S]) * D, 0, 0);
   let hx = -num(hp, 0) * D, hz = sg * num(hp, 1) * D, kx = num(p['k' + S]) * D;

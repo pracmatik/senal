@@ -1,8 +1,8 @@
 // Rutina diaria a medida: elige ejercicios según el tiempo disponible, cómo se encuentra hoy, lo hecho los días anteriores,
 // las zonas que Christian quiere trabajar y el dolor que apunta en el mapa del diario.
 // Perfil fijo de Christian: camina con molestias, dolor fuerte en los pies, permiso médico. Por eso casi todo es sentado o tumbado.
-import { EXERCISES } from './rutina-datos.js?v=17';
-import { animateFigures } from './figura.js?v=23';
+import { EXERCISES } from './rutina-datos.js?v=24';
+import { animateFigures } from './figura.js?v=24';
 import { TRAIN, TRAIN_BY, PAIN_BY, zoneName, painToday } from './zonas.js?v=17';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -38,12 +38,12 @@ const rules = (mood, date = iso(), pain = null) => ({
   level: mood <= 2 ? 1 : 2, standCap: mood >= 4 && !pain?.stand ? 2 : 0,
   theme: mood <= 2 ? 'calma' : WEEK[new Date(`${date}T12:00`).getDay()], avoid: pain?.train || new Set(),
 });
-const allowed = (e, r, total) => e.l <= r.level && (e.p !== 'stand' || r.standCap > 0) && e.p !== 'walk' && e.sec <= Math.max(130, total * 0.45) && !e.z.some((z) => r.avoid.has(z));
+const allowed = (e, r, total) => e.l <= r.level && (e.p !== 'stand' || r.standCap > 0) && e.p !== 'walk' && e.sec <= Math.max(130, total * 0.45) && ![...e.z, ...(e.apoya || [])].some((z) => r.avoid.has(z)); // apoya: carga la zona sin entrenarla
 const covers = (e, z) => e.z.includes(z);
 
 // Quién bloquea a este ejercicio hoy: la zona con dolor fuerte que carga (o null)
 function blockedBy(e, pain) {
-  const hit = (pain?.items || []).find((b) => PAIN_BY[b.z].train.some((t) => covers(e, t)) || (e.p === 'stand' && PAIN_BY[b.z].stand));
+  const hit = (pain?.items || []).find((b) => PAIN_BY[b.z].train.some((t) => covers(e, t) || e.apoya?.includes(t)) || (e.p === 'stand' && PAIN_BY[b.z].stand));
   return hit ? hit.z : null;
 }
 
@@ -166,7 +166,7 @@ function itemHTML(e, i) {
   return `<li class="r-item" data-i="${i}">
     <div class="r-fig" data-fig="${e.id}"></div>
     <div class="r-body">
-      <p class="r-meta"><span class="r-num">${i + 1}</span><span class="tag">${{ sit: 'Sentado', lie: 'Tumbado', stand: 'De pie, con apoyo' }[e.p]}</span><span class="tag">${mins(e.sec)} min</span></p>
+      <p class="r-meta"><span class="r-num">${i + 1}</span><span class="tag">${e.tag || { sit: 'Sentado', lie: 'Tumbado', stand: 'De pie, con apoyo' }[e.p]}</span><span class="tag">${mins(e.sec)} min</span></p>
       <h3>${esc(e.n)}</h3>
       <p class="r-dose">${esc(e.d)}</p>
       <details><summary>Cómo se hace</summary><ol>${e.s.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>${e.safe ? `<p class="r-safe">${esc(e.safe)}</p>` : ''}

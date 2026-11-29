@@ -7,12 +7,16 @@
 const SIT_POSE = { P: [0, 0.5, 0], hL: [90, 4], hR: [90, 4], kL: 90, kR: 90, sL: [8, 12], sR: [8, 12], eL: 25, eR: 25 };
 const STAND_POSE = { P: [0, 0.93, 0], sL: [0, 7], sR: [0, 7], eL: 8, eR: 8 };
 const LIE_POSE = { W: [0, 0.13, 0], R: [-90, 90, 0], P: [0, 0, 0], sL: [0, 10], sR: [0, 10] };
+const QUAD_POSE = { W: [0, 0.5, 0], R: [76, 90, 0], P: [0, 0, 0], hL: [79, 4], hR: [79, 4], kL: 94, kR: 94, sL: [76, 4], sR: [76, 4], eL: 0, eR: 0, wL: -70, wR: -70, aL: [40], aR: [40], nk: [-20] };
+const PRONE_POSE = { W: [0, 0.13, 0], R: [90, 90, 0], P: [0, 0, 0], sL: [0, 10], sR: [0, 10], aL: [45], aR: [45] };
 
 export const BASES = {
   sit: { pose: SIT_POSE, cam: { t: [0, 0.62, 0.12], d: 3.1, el: 12, az: 38 } },
   stand: { pose: STAND_POSE, cam: { t: [0, 0.86, 0.1], d: 4, el: 9, az: 38 } },
   standChair: { pose: { ...STAND_POSE, sL: [38, 4], sR: [38, 4], eL: 22, eR: 22 }, cam: { t: [0, 0.82, 0.15], d: 4, el: 10, az: 42 } },
   lie: { lie: 1, pose: LIE_POSE, cam: { t: [0.1, 0.22, 0], d: 3.5, el: 30, az: 22 } },
+  quad: { lie: 1, pose: QUAD_POSE, cam: { t: [0.2, 0.38, 0], d: 3.7, el: 14, az: 20 } },
+  prone: { lie: 1, pose: PRONE_POSE, cam: { t: [0.1, 0.18, 0], d: 4.4, el: 24, az: 20 } },
 };
 
 const HOLD = { sL: [-4, 16], sR: [-4, 16], eL: 6, eR: 6 };
@@ -74,6 +78,25 @@ export const MOVES = {
   saludo: { b: 'stand', d: 1.6, hi: ['armR'], ghost: false, cam: { az: 20 }, all: { ...FEET(0.1, 0.06, 0.02), sL: [0, 8], eL: 10, nk: [0, 4, -6] }, f: [{ sR: [90, 90, 0], eR: 70, wR: 10, ch: [0, 3] }, { sR: [90, 90, 0], eR: 110, wR: -10, ch: [0, 5] }] },
   'mapa-dolor': { b: 'stand', ghost: false, cam: { t: [0, 0.88, 0.06], d: 3.75, el: 2, az: 0 }, all: { ...FEET(0.12, 0.06, 0.02), sL: [0, 16], sR: [0, 16], eL: 6, eR: 6 }, f: [{}] },
   celebra: { b: 'stand', d: 1.4, hi: ['arms'], ghost: false, cam: { t: [0, 1.0, 0.1], d: 4.8, az: 25 }, all: FEET(0.12, 0.06, 0.02), f: [{ sL: [25, 150], sR: [25, 150], eL: 20, eR: 20, fL: 1, fR: 1, nk: [-8] }, { P: [0, 0.96, 0], sL: [20, 165], sR: [20, 165], eL: 5, eR: 5, fL: 1, fR: 1, nk: [-14] }] },
+  // ---- Movimientos tomados como idea de ejercicios.sermef.es ----
+  'iso-tobillo-fuera-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.14, 0.45], d: 1.5, el: 28, az: 18 }, all: HOLD, f: side({ aL: [0, -14], aR: [0, -14] }) },
+  'iso-tobillo-dentro-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.14, 0.45], d: 1.5, el: 28, az: 18 }, all: { ...HOLD, hL: [90, 0], hR: [90, 0] }, f: side({ aL: [0, 14], aR: [0, 14] }) },
+  'iso-tobillo-arriba-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.18, 0.46], d: 1.7, el: 20, az: 55 }, all: { ...HOLD, ikL: [0.03, 0.06, 0.4], ftL: 0, ftR: 8 }, f: [{ ikR: [0.04, 0.19, 0.48] }, { ikR: [0.04, 0.17, 0.48], ftL: -12 }, { ikR: [0.04, 0.17, 0.48], ftL: -12 }, { ikR: [0.04, 0.19, 0.48] }] },
+  'iso-cuello-frente-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.95, 0.1], d: 2.2, el: 8, az: 60 }, all: { ...LAP, sR: [93, 36, 56], eR: [120, -28], wR: 26 }, f: side({ nk: [2] }) },
+  'iso-cuello-atras-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.98, 0], d: 2.3, el: 10, az: 62 }, all: { sL: [142, 47, 55], eL: [134, -29], wL: 34, sR: [142, 47, 55], eR: [134, -29], wR: 34 }, f: side({ nk: [-3] }) },
+  'iso-cuello-lado-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.95, 0.05], d: 2.2, el: 8, az: -20 }, all: { ...LAP, sR: [112, 0, 26], eR: [143, -5], wR: 43 }, f: side({ nk: [0, -3] }) },
+  'estirar-cuello-diagonal-sentado': { b: 'sit', d: 9, pk: 2, hi: ['neck'], pr: ['chair'], cam: { t: [0, 0.95, 0.05], d: 2.3, el: 12, az: 28 }, all: LAP, f: [{}, { sR: [101, 81, 64], eR: [120, 90], wR: -37 }, { sR: [101, 81, 64], eR: [120, 90], wR: -37, nk: [28, 0, -35] }, { sR: [101, 81, 64], eR: [120, 90], wR: -37, nk: [28, 0, -35] }] },
+  'encoger-hombros-botella-sentado': { b: 'sit', d: 5, hi: ['arms', 'neck'], pr: ['chair', 'bottle'], ghost: false, cam: { t: [0, 0.8, 0.1], d: 2.7, el: 10, az: 14 }, all: { sL: [0, 14], sR: [0, 14], eL: 6, eR: 6, fL: 75, fR: 75 }, f: side({ uL: 0.07, uR: 0.07 }) },
+  'estirar-soleo-pared': { b: 'stand', d: 8, hi: ['legR'], pr: ['wall'], po: { wall: [0, 1.05, 0.8] }, cam: { t: [0, 0.8, 0.2], az: 75 }, all: { ikL: [0.1, 0.06, 0.34], ikR: [-0.1, 0.06, -0.08], ftL: 0, ftR: 0, wL: -70, wR: -70, sp: [6] }, f: [{ P: [0, 0.9, 0.08], sL: [88, 8], sR: [88, 8], eL: 12, eR: 12 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }] },
+  'encoger-abdomen-tumbado': { b: 'lie', d: 6, hi: ['torso'], pr: ['mat'], all: HOOK, f: side({ sp: [16], ch: [22], nk: [10], sL: [52, 8], sR: [52, 8], eL: 4, eR: 4 }) },
+  'abdomen-cruzado-tumbado': { b: 'lie', d: 9, hi: ['torso'], pr: ['mat'], all: { ...HOOK, sL: [150, 55], eL: 140, sR: [150, 55], eR: 140 }, f: [{}, { sp: [14], ch: [20, 0, 28], nk: [10] }, {}, { sp: [14], ch: [20, 0, -28], nk: [10] }] },
+  'puente-una-pierna-tumbado': { b: 'lie', d: 7, hi: ['torso', 'legs'], pr: ['mat'], all: { ikR: HOOK.ikR, ftR: 90 }, f: [{ hL: [45, 4], kL: 90, aL: [45] }, { P: [0, 0, 0.2], pl: [-18], hL: [45, 4], kL: 90, aL: [45] }, { P: [0, 0, 0.2], pl: [-18], hL: [16, 2], kL: 4, aL: [10] }, { P: [0, 0, 0.2], pl: [-18], hL: [16, 2], kL: 4, aL: [10] }] },
+  'gato-camello-cuatro-patas': { b: 'quad', d: 8, hi: ['torso'], pr: ['mat'], f: [{ R: [60, 90, 0], hL: [62, 4], hR: [62, 4], sL: [94, 4], sR: [94, 4], wL: -83, wR: -83, sp: [16], ch: [18], nk: [20] }, { R: [92, 90, 0], hL: [95, 4], hR: [95, 4], sL: [69, 4], sR: [69, 4], wL: -72, wR: -72, sp: [-14], ch: [-10], nk: [-34] }] },
+  'brazo-cuatro-patas': { b: 'quad', d: 10, hi: ['armR', 'torso'], pr: ['mat'], f: [{}, { sR: [166, 6], wR: 0 }, { sR: [166, 6], wR: 0 }, {}, { sL: [166, 6], wL: 0 }, { sL: [166, 6], wL: 0 }] },
+  'pierna-cuatro-patas': { b: 'quad', d: 10, hi: ['legL', 'torso'], pr: ['mat'], f: [{}, { hL: [-8, 3], kL: 6 }, { hL: [-8, 3], kL: 6 }, {}, { hR: [-8, 3], kR: 6 }, { hR: [-8, 3], kR: 6 }] },
+  'brazo-pierna-cuatro-patas': { b: 'quad', d: 12, hi: ['armR', 'legL', 'torso'], pr: ['mat'], f: [{}, { sR: [166, 6], wR: 0, hL: [-8, 3], kL: 6 }, { sR: [166, 6], wR: 0, hL: [-8, 3], kL: 6 }, {}, { sL: [166, 6], wL: 0, hR: [-8, 3], kR: 6 }, { sL: [166, 6], wL: 0, hR: [-8, 3], kR: 6 }] },
+  'levantar-pecho-boca-abajo': { b: 'prone', d: 8, hi: ['torso'], pr: ['mat'], all: { sL: [0, 14], sR: [0, 14], nk: [4] }, f: side({ sp: [-12], ch: [-14], nk: [2] }) },
+  'brazo-pierna-boca-abajo': { b: 'prone', d: 12, hi: ['torso', 'armR', 'legL'], pr: ['mat'], all: { sL: [170, 14], sR: [170, 14], eL: 5, eR: 5 }, f: [{}, { sR: [188, 14], hL: [-16, 3] }, { sR: [188, 14], hL: [-16, 3] }, {}, { sL: [188, 14], hR: [-16, 3] }, { sL: [188, 14], hR: [-16, 3] }] },
   // ---- Ejercicios nuevos (85) ----
   'elevacion-frontal-botella-sentado': { b: 'sit', d: 5, hi: ['arms'], pr: ['chair', 'bottle'], all: { eL: 8, eR: 8, fL: 70, fR: 70 }, f: [{ sL: [2, 8], sR: [2, 8] }, { sL: [88, 6], sR: [88, 6] }] },
   'elevacion-lateral-botella-sentado': { b: 'sit', d: 5, hi: ['arms'], pr: ['chair', 'bottle'], cam: { az: 15 }, all: { eL: 10, eR: 10, fL: 70, fR: 70 }, f: [{ sL: [0, 8], sR: [0, 8] }, { sL: [0, 85], sR: [0, 85] }] },
