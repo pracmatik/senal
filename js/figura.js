@@ -1,8 +1,9 @@
 // Muñeco 3D de Christian para cada ejercicio. Un solo motor WebGL compartido que pinta en el
 // lienzo de cada ficha visible. Los movimientos viven en movimientos.js.
 import * as THREE from 'three';
-import { MOVES, BASES } from './movimientos.js?v=26';
+import { MOVES, BASES } from './movimientos.js?v=41';
 import { loadBody, makeBody, poseBody, setBodyGlow, setBodyZones } from './cuerpo.js?v=22';
+import { contact } from './contacto.js?v=10';
 
 const D = Math.PI / 180;
 const SIZE = 1024;
@@ -120,6 +121,7 @@ function applyLimbs(J, p, S) {
   J['sh' + S].rotation.set(-num(sh, 0) * D, -sg * num(sh, 2) * D, sg * num(sh, 1) * D);
   EU.set(-num(p['e' + S], 0) * D, num(p['e' + S], 1) * D, 0);
   J['el' + S].quaternion.setFromAxisAngle(UPV, -sg * num(sh, 3) * D).multiply(QE.setFromEuler(EU));
+  (J['el' + S].userData.hinge ??= new THREE.Vector3()).set(-1, 0, 0).applyAxisAngle(UPV, -sg * num(sh, 3) * D); // eje del codo
   J['wr' + S].rotation.set(num(p['w' + S]) * D, 0, 0);
   J['sh' + S].position.y = SH_Y + num(p['u' + S]); // subir el hombro (encogerlos)
   J['fi' + S].rotation.set(num(p['f' + S]) * D, 0, 0);
@@ -144,6 +146,8 @@ function blend(a, b, t) {
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
     const x = a[k], y = b[k];
     if (k === 'hi') { out[k] = t < 0.5 ? x ?? y : y ?? x; continue; }
+    // un pie fijado solo en uno de los dos pasos no puede mezclarse con "nada" (se iría al origen)
+    if (k.startsWith('ik') && !(x && y)) continue;
     if (Array.isArray(x) || Array.isArray(y)) {
       const n = Math.max(Array.isArray(x) ? x.length : 1, Array.isArray(y) ? y.length : 1);
       out[k] = Array.from({ length: Math.max(n, 1) }, (_, i) => num(x, i) + (num(y, i) - num(x, i)) * t);
@@ -193,31 +197,58 @@ function buildProps() {
   P.table = new THREE.Group();
   P.table.add(box(1.0, 0.04, 0.6, wood, 0, 0.74, 0), box(0.05, 0.72, 0.05, wood, -0.44, 0.36, 0.24), box(0.05, 0.72, 0.05, wood, 0.44, 0.36, 0.24), box(0.05, 0.72, 0.05, wood, -0.44, 0.36, -0.24), box(0.05, 0.72, 0.05, wood, 0.44, 0.36, -0.24));
   P.table.position.set(0, 0, 0.5);
-  P.towel = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1, 8), new THREE.MeshStandardMaterial({ color: 0x5d6670, roughness: 0.9 }));
+  const cloth = new THREE.MeshStandardMaterial({ color: 0x2b44d6, roughness: 0.85 });
+  P.cushion = ball(0.09, cloth); P.cushionFeet = ball(0.06, cloth); P.pad = ball(0.06, cloth);
+  P.cordL = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 1, 8), cloth); P.cordR = P.cordL.clone(); P.knob = ball(0.035, wood);
+  P.band = new THREE.Mesh(new THREE.TorusGeometry(1, 0.08, 8, 48), cloth);
+  P.towel = new THREE.Mesh(new THREE.CylinderGeometry(0.001, 0.001, 0.001, 3), new THREE.MeshStandardMaterial({ color: 0x5d6670, roughness: 0.9 })); // solo presta el color
   for (const o of Object.values(P)) { o.visible = false; o.userData.home = o.position.clone(); o.userData.rotY = o.rotation.y; scene.add(o); }
   return P;
 }
 
 const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-function placeProps(m, J) {
+function placeProps(m) {
   const on = new Set(m.pr || []);
   for (const [k, o] of Object.entries(props)) {
     o.visible = on.has(k) || (k.startsWith('bottle') && on.has('bottle'));
     const at = m.po?.[k];
     if (at) o.position.set(at[0], at[1], at[2]); else o.position.copy(o.userData.home);
     o.rotation.y = at?.[3] !== undefined ? at[3] * D : o.userData.rotY;
+    // pared de lado: un panel estrecho a la altura del contacto, para que se vea que se toca
+    if (k === 'wall') o.scale.x = (m.wallW ?? 1.6) / 1.6;
   }
-  // lo que se coge va en la palma, no en los nudillos
+  for (const o of Object.values(props)) o.updateMatrixWorld(true);
+}
+// lo que se coge va en la palma, no en los nudillos
+function placeHeld(m, J) {
+  const on = new Set(m.pr || []);
   if (on.has('ball')) J.wrR.localToWorld(props.ball.position.set(0, -0.075, -0.045));
-  if (on.has('bottle')) for (const S of ['L', 'R']) {
+  for (const S of ['L', 'R']) {
     const b = props['bottle' + S];
+    if (!b.visible) continue;
     J['wr' + S].localToWorld(b.position.set(0, -0.08, -0.034)); J['wr' + S].getWorldQuaternion(b.quaternion); b.rotateZ(Math.PI / 2);
   }
-  if (on.has('towel')) {
-    J.toL.getWorldPosition(A); J.fiL.getWorldPosition(B); J.fiR.getWorldPosition(C); B.add(C).multiplyScalar(0.5);
-    const t = props.towel;
-    t.position.copy(A).add(B).multiplyScalar(0.5); t.scale.set(1, A.distanceTo(B), 1);
-    t.quaternion.setFromUnitVectors(UP, C.copy(B).sub(A).normalize());
+  // cojín entre las rodillas o entre los pies, y pañuelo que rodea los dos pies
+  const mid = (a, b) => J[a].getWorldPosition(A).add(J[b].getWorldPosition(B)).multiplyScalar(0.5);
+  const gap = (a, b) => J[a].getWorldPosition(A).distanceTo(J[b].getWorldPosition(B));
+  if (on.has('cushion')) { const w = gap('knL', 'knR') - 0.09; props.cushion.position.copy(mid('knL', 'knR')); props.cushion.scale.set(Math.max(w, 0.08) / 0.18, 0.75, 1); }
+  if (on.has('cushionFeet')) { const w = gap('toL', 'toR') - 0.07; props.cushionFeet.position.copy(mid('toL', 'toR')); props.cushionFeet.scale.set(Math.max(w, 0.05) / 0.12, 0.7, 1.2); }
+  if (on.has('band')) { const w = gap('toL', 'toR') / 2 + 0.055; props.band.position.copy(mid('anL', 'toL').clone().add(mid('anR', 'toR')).multiplyScalar(0.5)); props.band.rotation.set(Math.PI / 2, 0, 0); props.band.scale.set(w, 0.085, 0.14); }
+  // toalla doblada entre el brazo y la pared de ese lado
+  if (on.has('pad')) {
+    const joint = J[m.pad].localToWorld(A.set(0, m.pad.startsWith('wr') ? -0.07 : 0, 0)), face = props.wall.position.x + 0.03;
+    const w = Math.max(joint.x - 0.02 - face, 0.03);
+    props.pad.position.set(face + w / 2, joint.y, joint.z); props.pad.scale.set(w / 0.12, 1, 1);
+  }
+  // goma desde cada mano hasta el pomo de la puerta; toalla desde cada mano hasta el pie
+  const to = on.has('knob') ? 'knob' : on.has('towel') ? 'toes' : null;
+  if (to) for (const S of ['L', 'R']) {
+    J['wr' + S].localToWorld(A.set(0, -0.07, 0));
+    if (to === 'knob') B.copy(props.knob.position); else J.toL.getWorldPosition(B).x += S === 'L' ? 0.03 : -0.03;
+    const c = props['cord' + S];
+    c.material = to === 'knob' ? props.band.material : props.towel.material;
+    c.visible = true; c.position.copy(A).add(B).multiplyScalar(0.5); c.scale.set(to === 'knob' ? 1 : 1.8, A.distanceTo(B), to === 'knob' ? 1 : 1.8);
+    c.quaternion.setFromUnitVectors(UP, C.copy(B).sub(A).normalize());
   }
 }
 function setGlow(hi, t) {
@@ -279,14 +310,16 @@ function prepare(e, t) {
   const { m, base, f, pk } = frames(e.id);
   const raw = still ? f[pk] : poseAt(e.id, t), held = m.pr?.includes('bottle') ? ['fL', 'fR'] : m.pr?.includes('ball') ? ['fR'] : [];
   const p = { ...Object.fromEntries(held.map((k) => [k, 42])), ...raw };
+  placeProps(m);
   applyPose(rig.J, p);
   rig.root.updateMatrixWorld(true);
+  contact(rig.J, p, m, props);
   const withGhost = f.length > 1 && m.ghost !== false;
   if (body) { poseBody(body, rig.J, p); ghostBody.root.visible = withGhost; }
-  if (body && withGhost) { applyPose(ghost.J, f[pk]); ghost.root.updateMatrixWorld(true); poseBody(ghostBody, ghost.J, f[pk]); }
+  if (body && withGhost) { applyPose(ghost.J, f[pk]); ghost.root.updateMatrixWorld(true); contact(ghost.J, f[pk], m, props); poseBody(ghostBody, ghost.J, f[pk]); }
   setGlow(p.hi ?? m.hi, t);
   paintZones(e.paint, t);
-  placeProps(m, rig.J);
+  placeHeld(m, rig.J);
   const c = { ...base.cam, ...(m.cam || {}) }, az = (c.az + e.yaw) * D, el = c.el * D;
   cam.position.set(c.t[0] + c.d * Math.sin(az) * Math.cos(el), c.t[1] + c.d * Math.sin(el), c.t[2] + c.d * Math.cos(az) * Math.cos(el));
   cam.lookAt(c.t[0], c.t[1], c.t[2]);

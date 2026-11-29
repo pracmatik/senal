@@ -7,7 +7,7 @@
 const SIT_POSE = { P: [0, 0.5, 0], hL: [90, 4], hR: [90, 4], kL: 90, kR: 90, sL: [8, 12], sR: [8, 12], eL: 25, eR: 25 };
 const STAND_POSE = { P: [0, 0.93, 0], sL: [0, 7], sR: [0, 7], eL: 8, eR: 8 };
 const LIE_POSE = { W: [0, 0.13, 0], R: [-90, 90, 0], P: [0, 0, 0], sL: [0, 10], sR: [0, 10] };
-const QUAD_POSE = { W: [0, 0.5, 0], R: [76, 90, 0], P: [0, 0, 0], hL: [79, 4], hR: [79, 4], kL: 94, kR: 94, sL: [76, 4], sR: [76, 4], eL: 0, eR: 0, wL: -70, wR: -70, aL: [40], aR: [40], nk: [-20] };
+const QUAD_POSE = { W: [0, 0.5, 0], R: [76, 90, 0], P: [0, 0, 0], hL: [79, 4], hR: [79, 4], kL: 94, kR: 94, sL: [76, 4], sR: [76, 4], eL: 0, eR: 0, wL: -70, wR: -70, aL: [66], aR: [66], nk: [-20] };
 const PRONE_POSE = { W: [0, 0.13, 0], R: [90, 90, 0], P: [0, 0, 0], sL: [0, 10], sR: [0, 10], aL: [45], aR: [45] };
 
 export const BASES = {
@@ -27,7 +27,7 @@ const side = (o, hold = true) => (hold ? [{}, o, o, {}] : [{}, o]);
 
 const LAP = { sL: [15, 10], sR: [15, 10], eL: 50, eR: 50 };
 const TABLE = { sL: [30, 10], sR: [30, 10], eL: 72, eR: 72 };
-const CROSS = { hR: [100, 32, -48], kR: 112, aR: [5] };
+const CROSS = { hR: [193, 83, 56], kR: 118, aR: [5] }; // tobillo derecho sobre la rodilla izquierda
 const SIDE = { W: [0, 0.17, 0], R: [0, 0, -90] };
 const SOFT = FEET(0.11, 0.06, 0.02);
 const BEHIND = { chair: [0, 0, -0.5] };
@@ -49,9 +49,9 @@ export const MOVES = {
   'extension-rodilla-sentado': { b: 'sit', d: 9, hi: ['legs'], pr: ['chair'], cam: { az: 60 }, all: HOLD, f: [{}, { kL: 4 }, { kL: 4 }, {}, { kR: 4 }, { kR: 4 }] },
   'curl-biceps-sentado': { b: 'sit', d: 4, hi: ['arms'], pr: ['chair', 'bottle'], all: { sL: [0, 16], sR: [0, 16] }, f: [{ eL: [8, 180], eR: [8, 180] }, { eL: [135, 180], eR: [135, 180], sL: [12, 16], sR: [12, 16] }] },
   'estirar-muneca-dedos': { b: 'sit', d: 8, hi: ['handL', 'armL'], pr: ['chair'], cam: { t: [0.05, 1.0, 0.45], d: 1.7, az: 50 }, all: { sL: [88, 4], eL: [0, 180], sR: [55, 4, 40], eR: [70, 0] }, f: side({ wL: -55 }) },
-  'estirar-gemelo-toalla-sentado': { b: 'sit', d: 6, hi: ['legL'], pr: ['chair', 'towel'], cam: { az: 62 }, all: { hL: [64, 4], kL: 2, sL: [55, 6], sR: [55, 6] }, f: [{ aL: [5], eL: 40, eR: 40 }, { aL: [-22], eL: 85, eR: 85, sp: [-6] }] },
+  'estirar-gemelo-toalla-sentado': { b: 'sit', d: 6, hi: ['legL'], pr: ['chair', 'towel'], cam: { az: 62 }, all: { hL: [64, 4], kL: 2, sL: [38, 6], sR: [38, 6] }, f: [{ aL: [5], eL: 35, eR: 35 }, { aL: [-22], eL: 80, eR: 80, sp: [-6] }] },
   'automasaje-manos': { b: 'sit', d: 1.6, hi: ['hands'], pr: ['chair'], ghost: false, cam: { t: [0, 0.85, 0.35], d: 1.4, az: 30 }, all: { sL: [42, 4, 55], eL: [75, 90], sR: [42, 4, 55], eR: [75, 90] }, f: [{ sR: [38, 4, 55] }, { sR: [50, 4, 62] }] },
-  'automasaje-pies': { b: 'sit', d: 1.6, hi: ['footL', 'hands'], pr: ['chair'], ghost: false, all: { hL: [105, 40, -45], kL: 105, sL: [45, 10, 30], eL: 70, sR: [55, 0, 45], ch: [18], sp: [8] }, f: [{ eR: 55 }, { eR: 72 }] },
+  'automasaje-pies': { b: 'sit', d: 1.6, hi: ['footL', 'hands'], pr: ['chair'], ghost: false, all: { hL: [193, 83, 56], kL: 118, sL: [45, 10, 30], eL: 70, sR: [55, 0, 45], ch: [18], sp: [8] }, f: [{ eR: 55 }, { eR: 72 }] },
   'yoga-silla': { b: 'sit', d: 8, hi: ['torso'], pr: ['chair'], all: { sL: [42, 6], sR: [42, 6], eL: 15, eR: 15 }, f: [{ ch: [-14], nk: [-14], sp: [-4] }, { ch: [24], nk: [28], sp: [12] }] },
   'resp-abdominal-tumbado': { b: 'lie', d: 10, hi: ['torso'], pr: ['mat'], ghost: false, all: { ...HOOKA, sL: [0, 25], sR: [0, 25], eL: [5, 180], eR: [5, 180] }, f: [{ br: 0 }, { br: 1 }] },
   'bombeo-tobillos-tumbado': { b: 'lie', d: 2.4, hi: ['feet'], pr: ['mat'], f: [{ aL: [35], aR: [35] }, { aL: [-25], aR: [-25] }] },
@@ -69,8 +69,8 @@ export const MOVES = {
   'elevar-talones': { b: 'standChair', d: 4, hi: ['feet', 'legs'], pr: ['chairFront'], cam: { az: 70 }, all: FEET(), f: [{}, { P: [0, 1.0, 0], ikL: [0.1, 0.13, 0.02], ikR: [-0.1, 0.13, 0.02], ftL: 38, ftR: 38, tL: -38, tR: -38 }] },
   'pierna-lateral-silla': { b: 'standChair', d: 4, hi: ['legL'], pr: ['chairFront'], cam: { az: 20 }, f: [{}, { hL: [0, 28], P: [-0.03, 0.93, 0], ch: [0, -4] }] },
   'pierna-atras-silla': { b: 'standChair', d: 7, hi: ['legL'], pr: ['chairFront'], cam: { az: 75 }, f: side({ hL: [-28, 2], kL: 6, sp: [8] }) },
-  'flexion-pared': { b: 'stand', d: 4, hi: ['arms'], pr: ['wall'], po: { wall: [0, 1.05, 1.16] }, cam: { t: [0, 0.9, 0.45], az: 70 }, f: [{ R: [23], aL: [-18], aR: [-18], sL: [72, 12], sR: [72, 12], eL: 0, eR: 0, wL: -70, wR: -70 }, { R: [30], aL: [-30], aR: [-30], sL: [62, 30], sR: [62, 30], eL: 95, eR: 95, wL: -40, wR: -40 }] },
-  'gemelo-pared': { b: 'stand', d: 6, hi: ['legR'], pr: ['wall'], po: { wall: [0, 1.05, 0.8] }, cam: { t: [0, 0.85, 0.2], az: 75 }, all: { P: [0, 0.86, 0.08], ikL: [0.1, 0.06, 0.38], ikR: [-0.1, 0.06, -0.3], ftL: 0, ftR: 0, wL: -70, wR: -70 }, f: [{ sL: [94, 8], sR: [94, 8], eL: 0, eR: 0, sp: [4] }, { P: [0, 0.845, 0.125], sp: [12], sL: [70, 12], sR: [70, 12], eL: 45, eR: 45 }] },
+  'flexion-pared': { b: 'stand', d: 4, hi: ['arms'], pr: ['wall'], po: { wall: [0, 1.05, 1.105] }, cam: { t: [0, 0.9, 0.45], az: 90 }, f: [{ R: [23], aL: [-18], aR: [-18], sL: [72, 12], sR: [72, 12], eL: 0, eR: 0, wL: -70, wR: -70 }, { R: [30], aL: [-30], aR: [-30], sL: [62, 30], sR: [62, 30], eL: 95, eR: 95, wL: -40, wR: -40 }] },
+  'gemelo-pared': { b: 'stand', d: 6, hi: ['legR'], pr: ['wall'], po: { wall: [0, 1.05, 0.675] }, cam: { t: [0, 0.85, 0.2], az: 90 }, all: { P: [0, 0.86, 0.08], ikL: [0.1, 0.06, 0.38], ikR: [-0.1, 0.06, -0.3], ftL: 0, ftR: 0, wL: -70, wR: -70 }, f: [{ sL: [94, 8], sR: [94, 8], eL: 0, eR: 0, sp: [4] }, { P: [0, 0.845, 0.125], sp: [12], sL: [70, 12], sR: [70, 12], eL: 45, eR: 45 }] },
   'inclinacion-lateral-pie': { b: 'stand', d: 10, hi: ['torso'], cam: { az: 12 }, f: [{}, { sp: [0, 18], ch: [0, 8], sL: [0, 4], eL: 0, sR: [0, 22], eR: 10 }, { sp: [0, 18], ch: [0, 8], sL: [0, 4], eL: 0, sR: [0, 22], eR: 10 }, {}, { sp: [0, -18], ch: [0, -8], sR: [0, 4], eR: 0, sL: [0, 22], eL: 10 }, { sp: [0, -18], ch: [0, -8], sR: [0, 4], eR: 0, sL: [0, 22], eL: 10 }] },
   'paso-lateral': { b: 'stand', d: 8, hi: ['legs'], ghost: false, cam: { t: [0.1, 0.86, 0.1], az: 15 }, all: { ftL: 0, ftR: 0 },
     f: [{ P: [0, 0.9, 0], ikL: [0.1, 0.06, 0.03], ikR: [-0.1, 0.06, 0.03] }, { P: [0.03, 0.9, 0], ikL: [0.2, 0.13, 0.03], ikR: [-0.1, 0.06, 0.03] }, { P: [0.1, 0.9, 0], ikL: [0.32, 0.06, 0.03], ikR: [-0.1, 0.06, 0.03] }, { P: [0.2, 0.9, 0], ikL: [0.32, 0.06, 0.03], ikR: [0.05, 0.12, 0.03] }, { P: [0.22, 0.9, 0], ikL: [0.32, 0.06, 0.03], ikR: [0.12, 0.06, 0.03] }, { P: [0.19, 0.9, 0], ikL: [0.22, 0.12, 0.03], ikR: [0.12, 0.06, 0.03] }, { P: [0.1, 0.9, 0], ikL: [0.1, 0.06, 0.03], ikR: [0.12, 0.06, 0.03] }, { P: [0.03, 0.9, 0], ikL: [0.1, 0.06, 0.03], ikR: [-0.02, 0.12, 0.03] }] },
@@ -79,15 +79,15 @@ export const MOVES = {
   'mapa-dolor': { b: 'stand', ghost: false, cam: { t: [0, 0.88, 0.06], d: 3.75, el: 2, az: 0 }, all: { ...FEET(0.12, 0.06, 0.02), sL: [0, 16], sR: [0, 16], eL: 6, eR: 6 }, f: [{}] },
   celebra: { b: 'stand', d: 1.4, hi: ['arms'], ghost: false, cam: { t: [0, 1.0, 0.1], d: 4.8, az: 25 }, all: FEET(0.12, 0.06, 0.02), f: [{ sL: [25, 150], sR: [25, 150], eL: 20, eR: 20, fL: 1, fR: 1, nk: [-8] }, { P: [0, 0.96, 0], sL: [20, 165], sR: [20, 165], eL: 5, eR: 5, fL: 1, fR: 1, nk: [-14] }] },
   // ---- Movimientos tomados como idea de ejercicios.sermef.es ----
-  'iso-tobillo-fuera-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.14, 0.45], d: 1.5, el: 28, az: 18 }, all: HOLD, f: side({ aL: [0, -14], aR: [0, -14] }) },
-  'iso-tobillo-dentro-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.14, 0.45], d: 1.5, el: 28, az: 18 }, all: { ...HOLD, hL: [90, 0], hR: [90, 0] }, f: side({ aL: [0, 14], aR: [0, 14] }) },
+  'iso-tobillo-fuera-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.27, 0.4], d: 2.1, el: 22, az: 22 }, all: HOLD, f: side({ aL: [0, -14], aR: [0, -14] }) },
+  'iso-tobillo-dentro-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.27, 0.4], d: 2.1, el: 22, az: 22 }, all: { ...HOLD, hL: [90, 0], hR: [90, 0] }, f: side({ aL: [0, 14], aR: [0, 14] }) },
   'iso-tobillo-arriba-sentado': { b: 'sit', d: 8, hi: ['footL', 'footR'], pr: ['chair'], ghost: false, cam: { t: [0, 0.18, 0.46], d: 1.7, el: 20, az: 55 }, all: { ...HOLD, ikL: [0.03, 0.06, 0.4], ftL: 0, ftR: 8 }, f: [{ ikR: [0.04, 0.19, 0.48] }, { ikR: [0.04, 0.17, 0.48], ftL: -12 }, { ikR: [0.04, 0.17, 0.48], ftL: -12 }, { ikR: [0.04, 0.19, 0.48] }] },
   'iso-cuello-frente-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.95, 0.1], d: 2.2, el: 8, az: 60 }, all: { ...LAP, sR: [93, 36, 56], eR: [120, -28], wR: 26 }, f: side({ nk: [2] }) },
   'iso-cuello-atras-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.98, 0], d: 2.3, el: 10, az: 62 }, all: { sL: [142, 47, 55], eL: [134, -29], wL: 34, sR: [142, 47, 55], eR: [134, -29], wR: 34 }, f: side({ nk: [-3] }) },
   'iso-cuello-lado-sentado': { b: 'sit', d: 8, hi: ['neck'], pr: ['chair'], ghost: false, cam: { t: [0, 0.95, 0.05], d: 2.2, el: 8, az: -20 }, all: { ...LAP, sR: [112, 0, 26], eR: [143, -5], wR: 43 }, f: side({ nk: [0, -3] }) },
   'estirar-cuello-diagonal-sentado': { b: 'sit', d: 9, pk: 2, hi: ['neck'], pr: ['chair'], cam: { t: [0, 0.95, 0.05], d: 2.3, el: 12, az: 28 }, all: LAP, f: [{}, { sR: [101, 81, 64], eR: [120, 90], wR: -37 }, { sR: [101, 81, 64], eR: [120, 90], wR: -37, nk: [28, 0, -35] }, { sR: [101, 81, 64], eR: [120, 90], wR: -37, nk: [28, 0, -35] }] },
   'encoger-hombros-botella-sentado': { b: 'sit', d: 5, hi: ['arms', 'neck'], pr: ['chair', 'bottle'], ghost: false, cam: { t: [0, 0.8, 0.1], d: 2.7, el: 10, az: 14 }, all: { sL: [0, 14], sR: [0, 14], eL: 6, eR: 6, fL: 75, fR: 75 }, f: side({ uL: 0.07, uR: 0.07 }) },
-  'estirar-soleo-pared': { b: 'stand', d: 8, hi: ['legR'], pr: ['wall'], po: { wall: [0, 1.05, 0.8] }, cam: { t: [0, 0.8, 0.2], az: 75 }, all: { ikL: [0.1, 0.06, 0.34], ikR: [-0.1, 0.06, -0.08], ftL: 0, ftR: 0, wL: -70, wR: -70, sp: [6] }, f: [{ P: [0, 0.9, 0.08], sL: [88, 8], sR: [88, 8], eL: 12, eR: 12 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }] },
+  'estirar-soleo-pared': { b: 'stand', d: 8, hi: ['legR'], pr: ['wall'], po: { wall: [0, 1.05, 0.675] }, cam: { t: [0, 0.8, 0.2], az: 90 }, all: { ikL: [0.1, 0.06, 0.34], ikR: [-0.1, 0.06, -0.08], ftL: 0, ftR: 0, wL: -70, wR: -70, sp: [6] }, f: [{ P: [0, 0.9, 0.08], sL: [88, 8], sR: [88, 8], eL: 12, eR: 12 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }, { P: [0, 0.8, 0.1], sL: [90, 10], sR: [90, 10], eL: 22, eR: 22 }] },
   'encoger-abdomen-tumbado': { b: 'lie', d: 6, hi: ['torso'], pr: ['mat'], all: HOOK, f: side({ sp: [16], ch: [22], nk: [10], sL: [52, 8], sR: [52, 8], eL: 4, eR: 4 }) },
   'abdomen-cruzado-tumbado': { b: 'lie', d: 9, hi: ['torso'], pr: ['mat'], all: { ...HOOK, sL: [150, 55], eL: 140, sR: [150, 55], eR: 140 }, f: [{}, { sp: [14], ch: [20, 0, 28], nk: [10] }, {}, { sp: [14], ch: [20, 0, -28], nk: [10] }] },
   'puente-una-pierna-tumbado': { b: 'lie', d: 7, hi: ['torso', 'legs'], pr: ['mat'], all: { ikR: HOOK.ikR, ftR: 90 }, f: [{ hL: [45, 4], kL: 90, aL: [45] }, { P: [0, 0, 0.2], pl: [-18], hL: [45, 4], kL: 90, aL: [45] }, { P: [0, 0, 0.2], pl: [-18], hL: [16, 2], kL: 4, aL: [10] }, { P: [0, 0, 0.2], pl: [-18], hL: [16, 2], kL: 4, aL: [10] }] },
@@ -110,11 +110,11 @@ export const MOVES = {
   'apretar-almohada-rodillas-sentado': { b: 'sit', d: 6, hi: ['legs'], pr: ['chair'], cam: { az: 10, el: 25 }, all: HOLD, f: side({ hL: [90, 0], hR: [90, 0] }) },
   'empujar-rodillas-fuera-sentado': { b: 'sit', d: 6, hi: ['legs'], pr: ['chair'], cam: { az: 10, el: 25 }, all: { sL: [42, 16], sR: [42, 16], eL: 12, eR: 12 }, f: side({ hL: [90, 15], hR: [90, 15] }) },
   'inclinar-pelvis-sentado': { b: 'sit', d: 5, hi: ['torso'], pr: ['chair'], cam: { az: 85 }, all: LAP, f: [{ pl: [-10], sp: [10] }, { pl: [10], sp: [-10] }] },
-  'numero-4-sentado': { b: 'sit', d: 8, hi: ['legR', 'torso'], pr: ['chair'], cam: { az: 20, el: 20 }, all: { ...LAP, hR: [100, 35, -50], kR: 115, aR: [10] }, f: side({ sp: [18], ch: [8] }) },
+  'numero-4-sentado': { b: 'sit', d: 8, hi: ['legR', 'torso'], pr: ['chair'], cam: { az: 20, el: 20 }, all: { ...LAP, hR: [193, 83, 56], kR: 118, aR: [10] }, f: side({ sp: [18], ch: [8] }) },
   'rodilla-al-pecho-sentado': { b: 'sit', d: 8, hi: ['legs'], pr: ['chair'], cam: { az: 60 }, f: [{ ...LAP }, { hL: [120, 4], kL: 118, sL: [55, 8], sR: [55, 8], eL: 85, eR: 85 }, { hL: [120, 4], kL: 118, sL: [55, 8], sR: [55, 8], eL: 85, eR: 85 }, { ...LAP }, { hR: [120, 4], kR: 118, sL: [55, 8], sR: [55, 8], eL: 85, eR: 85 }, { hR: [120, 4], kR: 118, sL: [55, 8], sR: [55, 8], eL: 85, eR: 85 }], pk: 1 },
-  'estirar-planta-pie-sentado': { b: 'sit', d: 6, hi: ['footR'], pr: ['chair'], cam: { t: [-0.1, 0.62, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, fR: 60, sL: [15, 10], eL: 50 }, f: side({ aR: [-25], tR: -40 }) },
-  'revisar-planta-pie-sentado': { b: 'sit', d: 6, hi: ['footR'], pr: ['chair'], cam: { t: [-0.1, 0.65, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, sL: [45, 0, 20], eL: 50 }, f: side({ aR: [0, 35], nk: [32, 0, -10], sp: [8] }) },
-  'mover-tobillo-con-mano-sentado': { b: 'sit', d: 5, hi: ['footR'], pr: ['chair'], ghost: false, cam: { t: [-0.1, 0.62, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, sL: [45, 0, 20], eL: 50 }, f: [{ aR: [22, 0] }, { aR: [0, 22] }, { aR: [-22, 0] }, { aR: [0, -22] }] },
+  'estirar-planta-pie-sentado': { b: 'sit', d: 6, hi: ['footR'], pr: ['chair'], cam: { t: [-0.1, 0.62, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, fR: 60, sL: [15, 10], eL: 50, sp: [16], nk: [8] }, f: side({ aR: [-25], tR: -40 }) },
+  'revisar-planta-pie-sentado': { b: 'sit', d: 6, hi: ['footR'], pr: ['chair'], cam: { t: [-0.1, 0.65, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, sL: [45, 0, 20], eL: 50 }, f: side({ aR: [0, 35], nk: [32, 0, -10], sp: [14] }) },
+  'mover-tobillo-con-mano-sentado': { b: 'sit', d: 5, hi: ['footR'], pr: ['chair'], ghost: false, cam: { t: [-0.1, 0.62, 0.3], d: 2, el: 25, az: 15 }, all: { ...CROSS, sR: [40, 6], eR: 55, sL: [45, 0, 20], eL: 50, sp: [18], nk: [8] }, f: [{ aR: [22, 0] }, { aR: [0, 22] }, { aR: [-22, 0] }, { aR: [0, -22] }] },
   'deslizar-tendones-mano-sentado': { b: 'sit', d: 8, hi: ['handR'], pr: ['chair', 'table'], cam: HANDCAM, all: { ...TABLE, eR: [82, 90] }, f: [{ fR: 0 }, { fR: 50 }, { fR: 100 }, { fR: 35, wR: 10 }] },
   'pulgar-toca-dedos-sentado': { b: 'sit', d: 4, hi: ['handR'], pr: ['chair', 'table'], cam: HANDCAM, all: { ...TABLE, eR: [82, 140] }, f: [{ fR: 5 }, { fR: 45 }] },
   'levantar-dedos-mesa-sentado': { b: 'sit', d: 3, hi: ['handR'], pr: ['chair', 'table'], cam: HANDCAM, all: TABLE, f: [{ fR: 0 }, { fR: -25, wR: -5 }] },
@@ -157,7 +157,7 @@ export const MOVES = {
   'apretar-gluteos-tumbado': { b: 'lie', d: 6, hi: ['legs'], pr: ['mat'], ghost: false, all: HOOK, f: side({ pl: [-3] }) },
   'cuadriceps-toalla-tumbado': { b: 'lie', d: 6, hi: ['legR'], pr: ['mat'], cam: { az: 40, el: 20 }, f: side({ hR: [12, 4], kR: 0, aR: [-25] }).map((o, i) => (i % 3 ? o : { hR: [12, 4], kR: 16, aR: [10] })) },
   'estirar-isquios-tumbado': { b: 'lie', d: 8, hi: ['legR'], pr: ['mat'], cam: { az: 40, el: 20 }, all: { ...HOOKA, hR: [90, 4], sL: [70, 12], sR: [70, 12], eL: 45, eR: 45 }, f: side({ kR: 15, aR: [-10] }).map((o, i) => (i % 3 ? o : { kR: 90 })) },
-  'numero-4-tumbado': { b: 'lie', d: 8, hi: ['legR'], pr: ['mat'], cam: { az: 30, el: 30 }, all: { ...HOOKA, hR: [70, 35, -45], kR: 105, sL: [40, 14], sR: [40, 14], eL: 60, eR: 60 }, f: side({ hL: [85, 4], hR: [95, 35, -45] }) },
+  'numero-4-tumbado': { b: 'lie', d: 8, hi: ['legR'], pr: ['mat'], cam: { az: 55, el: 36 }, all: { ...HOOKA, hR: [124, 66, 63], kR: 102, sL: [40, 14], sR: [40, 14], eL: 60, eR: 60 }, f: side({ hL: [85, 4], hR: [150, 53, 61] }) },
   'brazos-arriba-tumbado': { b: 'lie', d: 7, hi: ['arms'], pr: ['mat'], all: HOOK, f: [{ sL: [0, 8], sR: [0, 8] }, { sL: [170, 8], sR: [170, 8] }] },
   'empujar-omoplatos-suelo-tumbado': { b: 'lie', d: 6, hi: ['torso', 'arms'], pr: ['mat'], ghost: false, all: { ...HOOK, eL: [0, 180], eR: [0, 180] }, f: side({ ch: [-6], sL: [-5, 14], sR: [-5, 14] }) },
   'angel-nieve-tumbado': { b: 'lie', d: 7, hi: ['arms'], pr: ['mat'], cam: { el: 55, az: 10 }, all: { ...HOOK, eL: [12, 180], eR: [12, 180] }, f: [{ sL: [0, 10], sR: [0, 10] }, { sL: [0, 125], sR: [0, 125] }] },
@@ -168,7 +168,7 @@ export const MOVES = {
   'resp-costillas-tumbado': { b: 'lie', d: 8, hi: ['torso'], pr: ['mat'], ghost: false, all: { ...HOOK, sL: [20, 25, 0, 60], sR: [20, 25, 0, 60], eL: 110, eR: 110 }, f: [{ br: 0 }, { br: 1 }, { br: 0 }] },
   'resp-exhalar-largo-tumbado': { b: 'lie', d: 10, hi: ['torso'], pr: ['mat'], ghost: false, all: { ...HOOK, sR: [30, 10, 0, 60], eR: 100 }, f: [{ br: 0 }, { br: 1 }, { br: 0.4 }, { br: 0 }] },
   'elevar-brazo-botella-tumbado': { b: 'lie', d: 6, hi: ['armR'], pr: ['mat', 'bottle'], all: { ...HOOK, fR: 70, fL: 70 }, f: [{ sR: [0, 8] }, { sR: [125, 8] }] },
-  'rotacion-externa-hombro-tumbado': { b: 'lie', d: 5, hi: ['armR'], pr: ['mat', 'bottle'], cam: { el: 25, az: 15 }, all: { ...SIDE, hL: [40, 4], hR: [40, 4], kL: 50, kR: 50, sL: [165, 10], eL: 40, sR: [0, 4], eR: 90, fR: 70 }, f: [{ sR: [0, 4, 0, 30] }, { sR: [0, 4, 0, -50] }] },
+  'rotacion-externa-hombro-tumbado': { b: 'lie', d: 5, hi: ['armR'], pr: ['mat', 'bottleR'], cam: { el: 25, az: 15 }, all: { ...SIDE, hL: [40, 4], hR: [40, 4], kL: 50, kR: 50, sL: [165, 10], eL: 40, sR: [0, 4], eR: 90, fR: 70 }, f: [{ sR: [0, 4, 0, 30] }, { sR: [0, 4, 0, -50] }] },
   'qigong-cielo-y-tierra-de-pie': { b: 'stand', d: 10, hi: ['arms'], pr: ['chair'], po: BEHIND, all: SOFT, f: [{ sL: [30, 10, 0, 60], sR: [30, 10, 0, 60], eL: 90, eR: 90 }, { sR: [172, 8], eR: 8, wR: -70, sL: [0, 14], eL: 5, wL: -70 }, { sL: [30, 10, 0, 60], sR: [30, 10, 0, 60], eL: 90, eR: 90 }, { sL: [172, 8], eL: 8, wL: -70, sR: [0, 14], eR: 5, wR: -70 }], pk: 1 },
   'qigong-puno-lento-de-pie': { b: 'stand', d: 8, hi: ['arms'], pr: ['chair'], po: BEHIND, all: { ...SOFT, fL: 100, fR: 100 }, f: [{ sL: [-10, 10], sR: [-10, 10], eL: [120, 90], eR: [120, 90] }, { sL: [85, 6], eL: [5, 0], sR: [-10, 10], eR: [120, 90] }, { sL: [-10, 10], sR: [-10, 10], eL: [120, 90], eR: [120, 90] }, { sR: [85, 6], eR: [5, 0], sL: [-10, 10], eL: [120, 90] }], pk: 1 },
   'taichi-comienzo-brazos-de-pie': { b: 'stand', d: 9, hi: ['arms', 'legs'], pr: ['chair'], po: BEHIND, cam: { az: 60 }, all: SOFT, f: [{ sL: [0, 8], sR: [0, 8], eL: 8, eR: 8 }, { sL: [85, 8], sR: [85, 8], eL: 10, eR: 10, wL: 20, wR: 20 }, { sL: [35, 8], sR: [35, 8], eL: 55, eR: 55, wL: -30, wR: -30, P: [0, 0.88, 0] }], pk: 1 },
@@ -178,9 +178,90 @@ export const MOVES = {
   'estirar-pecho-puerta': { b: 'stand', d: 8, hi: ['arms', 'torso'], pr: ['wall'], po: { wall: [0, 1.05, -0.2] }, cam: { az: 60, el: 20 }, all: { ...SOFT, sL: [0, 90, 0, -90], sR: [0, 90, 0, -90], eL: 90, eR: 90 }, f: side({ ch: [-10], P: [0, 0.93, 0.06] }) },
   'inclinarse-mesa-de-pie': { b: 'stand', d: 8, hi: ['torso', 'arms'], pr: ['table'], po: { table: [0, 0, 0.75] }, cam: { az: 80 }, all: FEET(0.1, 0.06, 0.02), f: [{ sL: [40, 8], sR: [40, 8], eL: 10, eR: 10 }, { sp: [40], ch: [35], nk: [10], sL: [120, 8], sR: [120, 8], eL: 5, eR: 5, P: [0, 0.9, -0.08] }, { sp: [40], ch: [35], nk: [10], sL: [120, 8], sR: [120, 8], eL: 5, eR: 5, P: [0, 0.9, -0.08] }, { sL: [40, 8], sR: [40, 8], eL: 10, eR: 10 }], pk: 1 },
   'pies-juntos-silla': { b: 'standChair', d: 8, hi: ['legs', 'feet'], pr: ['chairFront'], cam: { az: 20, el: 20 }, f: [{ ...FEET(0.1) }, { ...FEET(0.045) }, { ...FEET(0.045) }, { ...FEET(0.1) }], pk: 1 },
-  'pies-en-linea-pared': { b: 'stand', d: 8, hi: ['legs', 'feet'], pr: ['wall'], po: { wall: [0.72, 1.05, 0, 90] }, cam: { az: -30, el: 20 }, all: { sL: [0, 40], eL: 15, sR: [0, 8] }, f: [{ ...FEET(0.1) }, { ikL: [0.02, 0.06, 0.12], ikR: [-0.02, 0.06, -0.12], ftL: 0, ftR: 0 }, { ikL: [0.02, 0.06, 0.12], ikR: [-0.02, 0.06, -0.12], ftL: 0, ftR: 0 }, { ...FEET(0.1) }], pk: 1 },
-  'apoyo-un-pie-pared-de-pie': { b: 'stand', d: 8, hi: ['legs'], pr: ['wall'], po: { wall: [0, 1.05, 0.67] }, cam: { az: 60 }, all: { sL: [80, 10], sR: [80, 10], eL: 10, eR: 10, wL: -70, wR: -70 }, f: [{ ...FEET(0.1) }, { ikL: [0.1, 0.06, 0.02], ikR: [-0.1, 0.18, -0.06], ftL: 0, ftR: 10, P: [0.03, 0.93, 0] }, { ikL: [0.1, 0.06, 0.02], ikR: [-0.1, 0.18, -0.06], ftL: 0, ftR: 10, P: [0.03, 0.93, 0] }, { ...FEET(0.1) }], pk: 1 },
+  'pies-en-linea-pared': { b: 'stand', d: 8, hi: ['legs', 'feet'], pr: ['wall'], po: { wall: [0.66, 1.05, 0, 90] }, cam: { az: -12, el: 16 }, all: { sL: [0, 40], eL: 15, sR: [0, 8] }, f: [{ ...FEET(0.1) }, { ikL: [0.02, 0.06, 0.12], ikR: [-0.02, 0.06, -0.12], ftL: 0, ftR: 0 }, { ikL: [0.02, 0.06, 0.12], ikR: [-0.02, 0.06, -0.12], ftL: 0, ftR: 0 }, { ...FEET(0.1) }], pk: 1 },
+  'apoyo-un-pie-pared-de-pie': { b: 'stand', d: 8, hi: ['legs'], pr: ['wall'], po: { wall: [0, 1.05, 0.555] }, cam: { az: 90 }, all: { sL: [80, 10], sR: [80, 10], eL: 10, eR: 10, wL: -70, wR: -70 }, f: [{ ...FEET(0.1) }, { ikL: [0.1, 0.06, 0.02], ikR: [-0.1, 0.18, -0.06], ftL: 0, ftR: 10, P: [0.03, 0.93, 0] }, { ikL: [0.1, 0.06, 0.02], ikR: [-0.1, 0.18, -0.06], ftL: 0, ftR: 10, P: [0.03, 0.93, 0] }, { ...FEET(0.1) }], pk: 1 },
   'isometrico-codo-pared-de-pie': { b: 'stand', d: 8, hi: ['armR'], pr: ['wall'], po: { wall: [-0.42, 1.05, 0, 90] }, cam: { az: 10 }, all: { ...SOFT, sL: [0, 8], eL: 8, eR: [90, 90] }, f: side({ sR: [0, 14] }) },
   'empujar-mesa-detras-de-pie': { b: 'stand', d: 6, hi: ['arms'], pr: ['table'], po: { table: [0, 0, -0.55] }, cam: { az: 80 }, all: { ...FEET(0.1), fL: -10, fR: -10, wL: -60, wR: -60 }, f: [{ sL: [-35, 10], sR: [-35, 10], eL: 50, eR: 50, P: [0, 0.88, 0] }, { sL: [-30, 10], sR: [-30, 10], eL: 5, eR: 5, P: [0, 0.93, 0] }] },
-  'estirar-cuadriceps-pared-de-pie': { b: 'stand', d: 8, hi: ['legL'], pr: ['wall'], po: { wall: [-0.72, 1.05, 0, 90] }, cam: { az: 70 }, all: { sR: [0, 40], eR: 15 }, f: [{ ...FEET(0.1), sL: [0, 8], eL: 8 }, { ikR: [-0.1, 0.06, 0.02], ftR: 0, hL: [-5, 4], kL: 105, aL: [30], sL: [-30, 10], eL: 20, fL: 70 }, { ikR: [-0.1, 0.06, 0.02], ftR: 0, hL: [-5, 4], kL: 105, aL: [30], sL: [-30, 10], eL: 20, fL: 70 }, { ...FEET(0.1), sL: [0, 8], eL: 8 }], pk: 1 },
+  'estirar-cuadriceps-pared-de-pie': { b: 'stand', d: 8, hi: ['legL'], pr: ['wall'], po: { wall: [-0.66, 1.05, 0, 90] }, cam: { az: 55 }, all: { sR: [0, 40], eR: 15 }, f: [{ ikR: [-0.1, 0.06, 0.02], ftR: 0, sL: [0, 8], eL: 8 }, { ikR: [-0.1, 0.06, 0.02], ftR: 0, hL: [-5, 4], kL: 142, aL: [30], sL: [-38, 6], eL: 6, fL: 70 }, { ikR: [-0.1, 0.06, 0.02], ftR: 0, hL: [-5, 4], kL: 142, aL: [30], sL: [-38, 6], eL: 6, fL: 70 }, { ikR: [-0.1, 0.06, 0.02], ftR: 0, sL: [0, 8], eL: 8 }], pk: 1 },
 };
+
+/* ---------- dónde ponen las manos ---------- */
+// touch: { L: [[sitio, x, y, z, peso]], R: [...] }. El sitio es una articulación (la mano va con ella),
+// 'world' (un punto fijo), 'wall' (palma apoyada en la pared de delante) o 'x' / 'y' (solo se fija esa medida). Lo aplica contacto.js.
+const both = (name, x, y, z) => ({ L: [[name, x, y, z]], R: [[name, -x, y, z]] });
+const onFoot = (right, foot = 'anR') => ({ L: [[foot, 0.045, -0.02, 0.04]], R: [right] });
+const knees = (y, z) => ({
+  L: [['knL', 0.05, y, z, 'ga'], ['knR', 0.05, y, z, 'gb']],
+  R: [['knL', -0.05, y, z, 'ga'], ['knR', -0.05, y, z, 'gb']],
+});
+const TOUCH = {
+  'flexion-pared': both('wall', 0.22, 1.24, 1.05),
+  'gemelo-pared': both('wall', 0.18, 1.27, 0.62),
+  'estirar-soleo-pared': both('wall', 0.18, 1.27, 0.62),
+  'apoyo-un-pie-pared-de-pie': both('wall', 0.18, 1.3, 0.5),
+  // de lado a la pared: pulgar arriba (empujar) o palma apoyada (sujetarse)
+  'isometrico-brazo-pared-sentado': { R: [['x', -0.325, null, null, null, { f: [0, 0, 1], p: [1, 0, 0] }]] },
+  'isometrico-codo-pared-de-pie': { R: [['x', -0.3, null, null, null, { f: [0, 0, 1], p: [1, 0, 0] }]] },
+  'estirar-cuadriceps-pared-de-pie': {
+    R: [['x', -0.61, null, null, null, { f: [0, 1, 0], p: [-1, 0, 0], flat: true }]],
+    L: [['anL', 0.02, 0.02, -0.02, 'ga']],
+  },
+  'pies-en-linea-pared': { L: [['x', 0.605, null, null, null, { f: [0, 1, 0], p: [1, 0, 0], flat: true }]] },
+  'resp-abdominal-sentado': both('spine', 0.05, 0.06, 0.14),
+  'resp-costillas-tumbado': both('chest', 0.09, 0.02, 0.14),
+  'hundir-ombligo-tumbado': { R: [['spine', -0.04, 0.06, 0.14]] },
+  // en la cabeza se dice además hacia dónde miran los dedos (f) y la palma (p)
+  'iso-cuello-frente-sentado': { R: [['head', -0.005, 0.06, 0.18, null, { f: [1, 0.2, 0], p: [0, 0, -1] }]] },
+  'iso-cuello-atras-sentado': {
+    L: [['head', 0.04, 0.03, -0.055, null, { f: [-1, 0.2, 0], p: [0, 0, 1] }]],
+    R: [['head', -0.04, 0.03, -0.055, null, { f: [1, 0.2, 0], p: [0, 0, 1] }]],
+  },
+  'iso-cuello-lado-sentado': { R: [['head', -0.1, 0.035, 0.065, null, { f: [0, 1, 0], p: [1, 0, 0] }]] },
+  'estirar-cuello-diagonal-sentado': { R: [['head', -0.02, 0.14, 0.05, null, { f: [1, 0, 0], p: [0, -1, 0] }]] },
+  'abdomen-cruzado-tumbado': {
+    L: [['head', 0.115, 0.03, 0.03, null, { f: [0, 1, 0], p: [-1, 0, 0] }]],
+    R: [['head', -0.115, 0.03, 0.03, null, { f: [0, 1, 0], p: [1, 0, 0] }]],
+  },
+  'automasaje-pies': onFoot(['anL', -0.045, -0.02, 0.04], 'anL'),
+  'revisar-planta-pie-sentado': onFoot(['anR', -0.045, -0.01, 0.02]),
+  'mover-tobillo-con-mano-sentado': onFoot(['toR', -0.02, 0, 0.02]),
+  'estirar-planta-pie-sentado': onFoot(['toR', 0, 0.01, 0.04]),
+  'numero-4-sentado': { R: [['knR', 0, 0.09, 0]], L: [['anR', 0, 0.07, 0]] },
+  'rodilla-al-pecho-sentado': knees(-0.07, 0.08),
+  'rodillas-pecho': knees(-0.07, 0.08),
+  'estirar-isquios-tumbado': both('hipR', 0.07, -0.2, -0.07),
+  'numero-4-tumbado': { L: [['hipL', 0.07, -0.19, -0.07, 'ga']], R: [['hipL', -0.07, -0.19, -0.07, 'ga']] },
+};
+for (const [id, touch] of Object.entries(TOUCH)) {
+  if (!MOVES[id]) throw new Error('No existe el movimiento ' + id);
+  MOVES[id].touch = touch;
+}
+// En qué pasos agarran: ga en unos, gb en otros
+const grip = (id, a, b = []) => {
+  MOVES[id].f = MOVES[id].f.map((f, i) => ({ ...f, ga: a.includes(i) ? 1 : 0, gb: b.includes(i) ? 1 : 0 }));
+};
+grip('rodilla-al-pecho-sentado', [1, 2], [4, 5]);
+grip('rodillas-pecho', [1, 2], [4, 5]);
+grip('numero-4-tumbado', [1, 2]);
+grip('estirar-cuadriceps-pared-de-pie', [1, 2]);
+
+// El pie no se hunde al bascular la pelvis
+Object.assign((MOVES['inclinar-pelvis-sentado'].all ??= {}), { ikL: [0.12, 0.06, 0.43], ikR: [-0.12, 0.06, 0.43], ftL: 0, ftR: 0 });
+
+// Las paredes de lado son paneles estrechos justo donde se apoya
+for (const [id, z] of [['isometrico-brazo-pared-sentado', 0.32], ['isometrico-codo-pared-de-pie', 0.06], ['pies-en-linea-pared', 0.07], ['estirar-cuadriceps-pared-de-pie', 0.07]]) {
+  MOVES[id].po.wall[2] = z; MOVES[id].wallW = 0.42; MOVES[id].cam = { az: id.includes('cuadriceps') ? 48 : 6, el: 14 };
+}
+
+// La goma se engancha en el pomo de una puerta delante
+Object.assign(MOVES['remo-goma-puerta-sentado'], {
+  pr: ['chair', 'wall', 'knob'], po: { wall: [0, 1.05, 0.9], knob: [0, 0.98, 0.84] }, wallW: 0.7, cam: { az: 68, t: [0, 0.8, 0.3], d: 2.9 },
+});
+
+// Lo que hay que apretar se ve
+for (const [id, joint] of [['isometrico-brazo-pared-sentado', 'wrR'], ['isometrico-codo-pared-de-pie', 'elR']]) {
+  Object.assign(MOVES[id], { pr: [...MOVES[id].pr, 'pad'], pad: joint });
+}
+for (const [id, thing] of [['apretar-almohada-rodillas-sentado', 'cushion'], ['iso-tobillo-dentro-sentado', 'cushionFeet'], ['iso-tobillo-fuera-sentado', 'band']]) {
+  MOVES[id].pr = [...MOVES[id].pr, thing];
+}
