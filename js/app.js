@@ -6,7 +6,7 @@ import { initGuia } from './guia-ui.js?v=12';
 import { isImportant } from './avisos-regla.js?v=12';
 import { initRutina } from './rutina.js?v=26';
 import { initInicio } from './inicio.js?v=26';
-import { initFondo } from './fondo.js?v=18';
+import { initFondo } from './fondo.js?v=20';
 
 const $ = (s, el = document) => el.querySelector(s);
 const store = {

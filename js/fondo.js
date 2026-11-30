@@ -2,7 +2,8 @@
 // Solo se carga el vídeo de la pantalla abierta; al cambiar de pantalla se funden y el anterior se pausa.
 // Con menos movimiento pedido o ahorro de datos se enseña la foto fija, sin vídeo.
 const BY_VIEW = { rutina: 'rutina', 'v-diario': 'diario', noticias: 'noticias', aprender: 'aprender' };
-const BY_PART = { dia: 'manana', tarde: 'tarde', noche: 'noche' };
+// Por la tarde, la ventana con sol: la cortina que había antes no se distinguía
+const BY_PART = { dia: 'manana', tarde: 'manana', noche: 'noche' };
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || !!navigator.connection?.saveData;
 
@@ -13,7 +14,7 @@ const layers = new Map();
 function partOfDay() {
   if (BY_PART[root.dataset.daypart]) return BY_PART[root.dataset.daypart];
   const h = new Date().getHours();
-  return h >= 6 && h < 14 ? 'manana' : h >= 14 && h < 21 ? 'tarde' : 'noche';
+  return h >= 6 && h < 21 ? 'manana' : 'noche';
 }
 
 const nameFor = (view) => (view === 'inicio' ? partOfDay() : BY_VIEW[view]);
@@ -58,7 +59,11 @@ export function initFondo() {
   box = document.querySelector('.bgv-media');
   if (!box) return;
   root.classList.toggle('bgv-still', still);
-  document.addEventListener('viewchange', (e) => show(e.detail));
+  // Arriba del todo se luce la imagen; al bajar a leer, el velo se cierra
+  const reading = () => root.classList.toggle('bgv-reading', scrollY > innerHeight * 0.35);
+  addEventListener('scroll', reading, { passive: true });
+  reading();
+  document.addEventListener('viewchange', (e) => { show(e.detail); reading(); });
   document.addEventListener('visibilitychange', () => {
     const el = layers.get(current);
     if (el?.tagName !== 'VIDEO') return;
