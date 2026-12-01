@@ -87,6 +87,5 @@ export function initInicio() {
   $('#tipNext').onclick = () => { tipIdx = (tipIdx + 1) % TIPS.length; renderTip(); };
   document.addEventListener('rutinachange', renderRoutine);
   document.addEventListener('moodchange', renderRoutine);
-  animateFigures($('.hello-stage'));
   setInterval(greet, 6e5);
 }

@@ -44,7 +44,7 @@ export async function initMotion() {
   } catch (err) {
     console.warn('Movimiento desactivado, la web sigue igual:', err);
     release();
-    if (gsap) gsap.set('[data-rv], .hello-text > *, .hello-stage, .view, .split-line', { clearProps: 'opacity,transform' });
+    if (gsap) gsap.set('[data-rv], .hello-text > *, .view, .split-line', { clearProps: 'opacity,transform' });
     return null;
   }
 }
@@ -89,7 +89,6 @@ async function hero(again) {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' }, onComplete: () => split.revert() });
   tl.from('#todayDate', { opacity: 0, x: -12, duration: 0.8 }, 0)
     .from(split.lines, { yPercent: 108, duration: 1.25, stagger: 0.11 }, 0.1)
-    .from('.hello-stage', { opacity: 0, scale: 0.97, duration: 1.6, clearProps: 'transform' }, 0.25)
     .from('#moodQ', { opacity: 0, y: 10, duration: 0.8 }, '-=0.9')
     .from('#moods', { opacity: 0, y: 14, duration: 0.8, ease: 'power3.out', clearProps: 'transform' }, '-=0.65')
     .from('#moodReply, .hello-pain', { opacity: 0, duration: 0.6 }, '-=0.4');
@@ -204,9 +203,6 @@ function backdrop() {
   const media = $('.bgv-media');
   if (!media || root.classList.contains('bgv-still')) return;
   gsap.fromTo(media, { scale: 1.06, yPercent: 0 }, { scale: 1, yPercent: -3, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 1 } });
-  if ($('.hello-fig')) {
-    gsap.to('.hello-fig', { yPercent: -6, ease: 'none', scrollTrigger: { trigger: '.hello', start: 'top top', end: 'bottom top', scrub: true } });
-  }
 }
 
 // Respuesta al tocar: la cara elegida se asienta y el número de minutos se recoloca al cambiar

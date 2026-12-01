@@ -5,7 +5,7 @@ import { initDolor } from './dolor.js?v=26';
 import { initGuia } from './guia-ui.js?v=12';
 import { isImportant } from './avisos-regla.js?v=12';
 import { initRutina } from './rutina.js?v=26';
-import { initInicio } from './inicio.js?v=26';
+import { initInicio } from './inicio.js?v=27';
 import { initFondo } from './fondo.js?v=20';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -290,5 +290,5 @@ async function load() {
 }
 
 initPrefs(); initTips(); initControls(); initRutina(); initInicio(); initNav(); initFondo(); initChat(); initDiario(); initDolor(); initGuia(); load();
-import('./motion.js?v=18').then((m) => m.initMotion()).then((l) => { lenis = l; })
+import('./motion.js?v=19').then((m) => m.initMotion()).then((l) => { lenis = l; })
   .catch((e) => { document.documentElement.classList.remove('m-wait'); console.warn('Sin movimiento:', e); });
